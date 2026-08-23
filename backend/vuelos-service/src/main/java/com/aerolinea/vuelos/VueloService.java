@@ -26,6 +26,14 @@ public class VueloService {
         return List.copyOf(vuelos.values());
     }
 
+    public Vuelo obtenerPorId(Long id) {
+        Vuelo vuelo = vuelos.get(id);
+        if (vuelo == null) {
+            throw new VueloNoEncontradoException(id);
+        }
+        return vuelo;
+    }
+
     public Vuelo crear(Vuelo vuelo) {
         long id = contadorId.incrementAndGet();
         Vuelo nuevoVuelo = new Vuelo(id, vuelo.origen(), vuelo.destino(), vuelo.fecha());

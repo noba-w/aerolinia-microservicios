@@ -27,6 +27,11 @@ public class VueloController {
         return vueloService.listarVuelos();
     }
 
+    @GetMapping("/{id}")
+    public Vuelo obtenerVuelo(@PathVariable Long id) {
+        return vueloService.obtenerPorId(id);
+    }
+
     @PostMapping
     public Vuelo crearVuelo(@RequestBody Vuelo vuelo) {
         return vueloService.crear(vuelo);
