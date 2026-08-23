@@ -1,0 +1,7 @@
+<h2>Lista de vuelos</h2>
+
+<ul>
+  <li *ngFor="let vuelo of vuelos()">
+    {{ vuelo.origen }} → {{ vuelo.destino }} ({{ vuelo.fecha }})
+  </li>
+</ul>
